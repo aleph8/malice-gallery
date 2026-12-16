@@ -1,0 +1,36 @@
+---
+import Site from '../layouts/Site.astro';
+
+const legend = [
+  ['Simetrías', 'Cifrado. Los ángulos que se repiten representan una misma operación aplicada a los archivos.'],
+  ['Ondas', 'Transformación de datos. El campo se deforma cuando el programa modifica lo que encuentra.'],
+  ['Cavidades', 'Bloqueo o pérdida. Los huecos representan datos o servicios que dejan de estar accesibles.'],
+  ['Filamentos y pulsos', 'Comunicación. Los puentes sugieren mensajes y conexiones entre equipos.'],
+  ['Aperturas radiales', 'Exploración. Los trazos se abren como una búsqueda de archivos, equipos o servicios.'],
+  ['Torsiones', 'Ocultación y antianálisis. Los trazos se retuercen cuando el programa oculta información o dificulta su inspección.'],
+  ['Bifurcaciones', 'Carga de código. De una rama nace otra al incorporarse un módulo o una etapa.'],
+  ['Ramas que se repiten', 'Propagación. La misma forma reaparece a distintas escalas cuando el programa se replica.'],
+  ['Anillos', 'Persistencia. Los bucles representan la capacidad de volver a ejecutarse.'],
+  ['Haces que convergen', 'Recopilación. Los trazos se concentran donde el programa reúne datos o secretos.'],
+  ['Haces que salen', 'Extracción. Los filamentos salen del núcleo cuando los datos se transfieren fuera del equipo.'],
+  ['Frentes sincronizados', 'Interrupción coordinada. Varios focos pulsan juntos cuando muchos equipos saturan un servicio.'],
+] as const;
+---
+<Site title="El proceso" description="Cómo se generan las obras de MALICE y qué representa cada transformación del fractal.">
+  <section class="method wrap" id="metodo">
+    <h1>Cómo se forma una obra</h1>
+    <p class="lede">Cada obra se genera al repetir una regla matemática sobre una cuadrícula de puntos. El archivo fija los parámetros iniciales y la paleta. Después, combinamos las capacidades documentadas para modificar la geometría del fractal.</p>
+    <dl class="method-grid">
+      <div><dt>El archivo</dt><dd>La distribución de bytes y las regiones del archivo determinan variaciones de la forma base, como su orientación y proporciones.</dd></div>
+      <div><dt>El comportamiento</dt><dd>Cada capacidad admitida activa una regla sobre el fractal. El cifrado añade simetría angular; la modificación de datos introduce ondas.</dd></div>
+      <div><dt>La evidencia</dt><dd>Los informes técnicos permiten atribuir capacidades al archivo estudiado. La revisión de esa evidencia determina cuánto color se aplica sobre la paleta.</dd></div>
+    </dl>
+    <section class="legend" aria-labelledby="leyenda">
+      <h2 id="leyenda">Qué simboliza cada forma</h2>
+      <p>La leyenda describe qué cambia en el fractal cuando una capacidad está documentada. Varias reglas pueden actuar juntas en una misma pieza.</p>
+      <dl class="legend-grid">
+        {legend.map(([shape, meaning]) => <div><dt>{shape}</dt><dd>{meaning}</dd></div>)}
+      </dl>
+    </section>
+  </section>
+</Site>

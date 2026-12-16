@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'obras'>;
+  priority?: boolean;
+  sizes: string;
+}
+const { entry, priority = false, sizes } = Astro.props;
+---
+<Image src={entry.data.image} alt={entry.data.alt} format="webp" widths={[320, 480, 640, 960, 1280, 1920]} sizes={sizes}
+  quality={92} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} />

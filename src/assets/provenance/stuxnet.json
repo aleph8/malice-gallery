@@ -1,0 +1,17 @@
+{
+  "profile": "CHAOS05/catalog-v1",
+  "revision": "stuxnet-catalog-v1",
+  "specimen_sha256": "a4270ab091360d45ad089295c8a638125f3dbc710c0af6104fa554396f4c6636",
+  "descriptor_sha256": "5cd9b4ad0c573c0952e37ae3ec90200571dccb3376c0d71eb6e3d45787fd7039",
+  "matrix_sha256": "3a45922b5063735febc65d7332c48720d083a0b14f5cbb716a1ac28500edf2a5",
+  "active_concepts": [
+    "anti_analysis",
+    "code_loading",
+    "discovery",
+    "transformation"
+  ],
+  "chroma": 0.62,
+  "width": 1920,
+  "height": 1920,
+  "artwork_sha256": "9be7feb7cddf1fb42115bd6288d385a1c43f903e5dbf687f7397f41293b19bcf"
+}

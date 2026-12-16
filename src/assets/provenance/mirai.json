@@ -1,0 +1,16 @@
+{
+  "profile": "CHAOS05/catalog-v1",
+  "revision": "mirai-catalog-v1",
+  "specimen_sha256": "65de6303edb13128c26b34b3d3f1a5b78f19302f0c3822b5f82573c045d96c78",
+  "descriptor_sha256": "aa57154e19a9f4551c2f1c19009481311aaa4fc0eb3d5324577f384f0f0862ce",
+  "matrix_sha256": "54d8c5a524ba1ad257e4ab8c4da22902af25ce1461fb5c09e8ecad9ef779b9c4",
+  "active_concepts": [
+    "anti_analysis",
+    "communications",
+    "discovery"
+  ],
+  "chroma": 0.62,
+  "width": 1920,
+  "height": 1920,
+  "artwork_sha256": "5c31ca8b1ded181ea5152c289c4f6e0e367bf56bb8244eb753139ed83764ff4f"
+}

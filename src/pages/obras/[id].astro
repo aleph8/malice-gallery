@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import Room from '../../components/Room.astro';
+import { artworks, artworkHref } from '../../lib/gallery';
+
+export async function getStaticPaths() {
+  const entries = await artworks();
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry, entries } }));
+}
+interface Props { entry: CollectionEntry<'obras'>; entries: CollectionEntry<'obras'>[] }
+const { entry, entries } = Astro.props;
+---
+<Site title={entry.data.title} description={entry.data.caption}>
+  <section class="wrap viewer" aria-label="Ficha de sala">
+    <nav class="selector" aria-label="Elegir una obra">
+      {entries.map((other) => <a href={artworkHref(other.id)} aria-current={other.id === entry.id ? 'page' : undefined}>{other.data.title}</a>)}
+    </nav>
+    <Room entry={entry} standalone />
+  </section>
+</Site>

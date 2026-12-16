@@ -1,0 +1,26 @@
+---
+import Site from '../layouts/Site.astro';
+import ArtImage from '../components/ArtImage.astro';
+import { artworks, artworkHref } from '../lib/gallery';
+
+const entries = await artworks();
+const hero = entries.find((entry) => entry.id === 'wannacry');
+if (!hero) throw new Error('La portada requiere la ficha wannacry.md');
+---
+<Site description="MALICE presenta Génesis, una exposición de arte generativo que da forma a las huellas de tres amenazas digitales.">
+  <section class="hero wrap" aria-labelledby="titulo">
+    <div class="hero-title">
+      <h1 id="titulo" class="display">MALICE</h1>
+      <p class="eyebrow">Colección Génesis</p>
+    </div>
+    <figure class="hero-art">
+      <div class="art-frame"><ArtImage entry={hero} priority sizes="(max-width: 660px) calc(100vw - 2rem), (max-width: 820px) 628px, (max-width: 1390px) 49vw, 680px" /></div>
+      <figcaption><strong>{hero.data.title}</strong><span>Componente cifrador · 2017</span></figcaption>
+    </figure>
+    <div class="hero-copy">
+      <p class="hero-line">La forma de una amenaza.</p>
+      <p>Trabajo con archivos que alteraron la vida fuera de la pantalla. De su estructura y de lo que sabemos que hicieron se extraen las reglas de cada imagen. <em>Génesis</em> reúne tres obras nacidas de esas huellas.</p>
+      <a class="action" href={artworkHref(hero.id)}>Entrar en la exposición <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</Site>

@@ -1,0 +1,16 @@
+{
+  "profile": "CHAOS05/catalog-v1",
+  "revision": "wannacry-catalog-v1",
+  "specimen_sha256": "ed01ebfbc9eb5bbea545af4d01bf5f1071661840480439c6e5babe8e080e41aa",
+  "descriptor_sha256": "aa2e9d532953de09e09f55efc2762634de7b4903d911c6152557cc79649dd36c",
+  "matrix_sha256": "000a7f5076a637eeb505f8c44b7b1540e8638d81a6b11e542cff90c8fe837a28",
+  "active_concepts": [
+    "cryptography",
+    "loss",
+    "transformation"
+  ],
+  "chroma": 0.62,
+  "width": 1920,
+  "height": 1920,
+  "artwork_sha256": "3d073ec2250204471f55987c111823868bc3cb5e6279f750297581991d7c2cf8"
+}

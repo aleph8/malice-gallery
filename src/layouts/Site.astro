@@ -1,0 +1,37 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource/source-sans-3/latin-400.css';
+import '@fontsource/source-sans-3/latin-600.css';
+import '../styles/global.css';
+import { href } from '../lib/gallery';
+
+interface Props { title?: string; description: string }
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} · MALICE` : 'MALICE · Colección Génesis';
+const processUrl = href('proceso/');
+const worksUrl = href('obras/');
+const path = Astro.url.pathname;
+const worksCurrent = path === worksUrl ? 'page' : path.startsWith(worksUrl) ? 'location' : undefined;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#090909" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="masthead wrap">
+      <a class="wordmark" href={href()} aria-label="MALICE, inicio de la exposición">MALICE</a>
+      <nav aria-label="Navegación principal">
+        <a href={processUrl} aria-current={path === processUrl ? 'page' : undefined}>El proceso</a>
+        <a href={worksUrl} aria-current={worksCurrent}>Las obras</a>
+      </nav>
+    </header>
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <footer class="wrap site-footer"><a href={href()}>MALICE</a><span>Colección Génesis · Arte generativo</span></footer>
+  </body>
+</html>
