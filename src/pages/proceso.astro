@@ -19,8 +19,16 @@ const legend = [
 <Site title="El proceso" description="Cómo se generan las obras de MALICE y qué representa cada transformación del fractal.">
   <section class="method wrap" id="metodo">
     <h1>Cómo se forma una obra</h1>
-    <p class="lede"><strong>MALICE</strong> es el nombre del motor generativo. Las obras de <em>Colección Génesis</em> se hicieron con <strong>CHAOS05-MALICE</strong>, una versión de su algoritmo. El motor seguirá llamándose MALICE aunque cambien el algoritmo o el nombre de la siguiente versión.</p>
-    <p class="lede">Cada obra se genera al repetir una regla matemática sobre una cuadrícula de puntos. El archivo fija los parámetros iniciales y la paleta. Después, las capacidades documentadas modifican la geometría del fractal.</p>
+    <p class="lede"><strong>MALICE</strong> es el nombre del motor generativo. Cada obra se genera al repetir una regla matemática sobre una cuadrícula de puntos. El archivo fija los parámetros iniciales y la paleta. Después, las capacidades documentadas modifican la geometría del fractal.</p>
+    <table class="algorithm-register">
+      <caption>Registro del algoritmo</caption>
+      <thead>
+        <tr><th scope="col">Colección</th><th scope="col">Algoritmo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Colección Génesis</td><td>CHAOS05-MALICE</td></tr>
+      </tbody>
+    </table>
     <dl class="method-grid">
       <div><dt>El archivo</dt><dd>La distribución de bytes y las regiones del archivo determinan variaciones de la forma base, como su orientación y proporciones.</dd></div>
       <div><dt>El comportamiento</dt><dd>Cada capacidad admitida activa una regla sobre el fractal. El cifrado añade simetría angular; la modificación de datos introduce ondas.</dd></div>
@@ -35,3 +43,23 @@ const legend = [
     </section>
   </section>
 </Site>
+
+<style>
+  .algorithm-register {
+    width: min(100%, 30rem);
+    margin-block: 0 1.8rem;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: left;
+  }
+  caption {
+    margin-bottom: .35rem;
+    color: var(--quiet);
+    text-align: left;
+    font-size: .9rem;
+  }
+  th, td { padding: .5rem .65rem; overflow-wrap: anywhere; }
+  th { border-bottom: 1px solid var(--line); color: var(--quiet); font-size: .85rem; }
+  td { font-weight: 600; }
+  td:last-child { color: var(--accent); }
+</style>
