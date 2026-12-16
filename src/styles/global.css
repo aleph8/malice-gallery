@@ -80,6 +80,23 @@ figure, h1, h2, p { margin: 0; }
 .room-story h2 { margin: 2rem 0 .5rem; font-size: 1.65rem; line-height: 1.25; }
 .room-story p + p { margin-top: .85rem; }
 .room-story a { overflow-wrap: anywhere; }
+.room-story a.citation {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  vertical-align: .12em;
+  min-width: 1.65rem;
+  min-height: 1.45rem;
+  padding-inline: .25rem;
+  border: 1px solid var(--line);
+  border-radius: .2rem;
+  color: var(--accent);
+  font-size: .79em;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+.room-story a.citation:hover { border-color: var(--accent); background: var(--accent); color: var(--bg); }
 .art-detail { padding-block: 1.15rem clamp(2.5rem, 5vw, 4rem); }
 .art-detail .back-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; }
 .art-detail h1 { margin-block: .35rem 1rem; font: 400 clamp(2.3rem, 6vw, 5rem)/1.04 var(--display); text-transform: uppercase; }

@@ -32,3 +32,14 @@ La portada estará en [localhost:4321](http://127.0.0.1:4321/).
 - Cada ficha abre con una cartela breve. El relato amplía qué sucedió, a quién afectó y qué capacidades del archivo llegaron a la obra. Atribuye cada afirmación al alcance correcto y coloca la cita cerca. Para añadir una pieza, incorpora su PNG y su Markdown con un orden único.
 - Las fuentes tipográficas Anton y Source Sans 3 se sirven localmente a través de Fontsource. Las licencias OFL se conservan en `public/licenses/`.
 
+## Citas y bibliografía
+
+Cada ficha guarda sus referencias en la lista `sources` del Markdown. Para cada fuente, registra `id`, `author`, `title`, una nota breve de contexto y la URL HTTPS. El orden de la lista determina la numeración.
+
+Junto al fragmento que respalda, añade un enlace interno con la clase `citation`, el número y un nombre accesible. Por ejemplo, si la primera referencia tiene el identificador `nao`:
+
+```html
+<a class="citation" href="#fuente-nao" aria-label="Referencia 1: National Audit Office">1</a>
+```
+
+La bibliografía aparece al final de la ficha. Si varios párrafos citan el mismo documento, reutiliza su número y su ancla.

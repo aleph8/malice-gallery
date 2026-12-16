@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import ArtImage from './ArtImage.astro';
+import Bibliography from './Bibliography.astro';
 import { artworkImageHref } from '../lib/gallery';
 interface Props { entry: CollectionEntry<'obras'>; standalone?: boolean }
 const { entry, standalone = false } = Astro.props;
@@ -21,5 +22,8 @@ const Heading = standalone ? 'h1' : 'h2';
     </figure>
     <p class="caption">{data.caption}</p>
   </div>
-  <div class="room-story"><Content /></div>
+  <div class="room-story">
+    <Content />
+    <Bibliography sources={data.sources} />
+  </div>
 </article>

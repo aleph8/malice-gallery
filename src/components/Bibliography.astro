@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { sources: CollectionEntry<'obras'>['data']['sources'] }
+const { sources } = Astro.props;
+---
+<section class="bibliography" aria-labelledby="bibliografia">
+  <h2 id="bibliografia">Bibliografía</h2>
+  <ol class="sources" role="list">
+    {sources.map((source, index) => (
+      <li id={`fuente-${source.id}`}>
+        <a class="source" href={source.url}>
+          <span class="source-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <div class="source-info">
+            <span class="source-author">{source.author}</span>
+            <cite>{source.title}</cite>
+            <span class="source-note">{source.note}</span>
+          </div>
+          <span class="source-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .bibliography { margin-top: clamp(2.5rem, 6vw, 4rem); }
+  .bibliography h2 {
+    margin: 0 0 .85rem;
+    font: 400 clamp(1.9rem, 5vw, 2.85rem)/1.08 var(--display);
+    text-transform: uppercase;
+  }
+  .sources { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+  .sources li { scroll-margin-block-start: 1rem; }
+  .source {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: clamp(.55rem, 2vw, 1.1rem);
+    padding: clamp(.75rem, 2vw, 1rem);
+    border: 1px solid var(--line);
+    background: #100e12;
+    text-decoration: none;
+  }
+  .source:hover, .sources li:target .source { border-color: var(--accent); background: #19121c; }
+  .source-info { display: grid; gap: .2rem; }
+  .source-author { color: var(--quiet); font-size: .82rem; font-weight: 600; line-height: 1.25; }
+  .source cite { color: var(--paper); font-size: clamp(1rem, 2.1vw, 1.2rem); font-style: normal; font-weight: 600; line-height: 1.25; }
+  .source-note { color: var(--quiet); font-size: .94rem; line-height: 1.3; }
+  .source-number, .source-arrow { color: var(--accent); font-size: .9rem; line-height: 1.35; }
+  .source-number { font-variant-numeric: tabular-nums; }
+</style>
