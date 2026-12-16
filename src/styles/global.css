@@ -108,16 +108,23 @@ figure, h1, h2, p { margin: 0; }
   .method-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+@media (min-width: 600px) and (max-width: 839px) {
+  .viewer > .selector, .room-intro { max-width: 620px; margin-inline: auto; }
+}
+
+@media (min-width: 840px) {
+  .room-intro { grid-template: "image label" 1fr "image summary" 1fr / minmax(0, 1.12fr) minmax(0, .88fr); gap: 1rem clamp(1.5rem, 4.5vw, 4.5rem); }
+  .room-label { align-self: end; }
+  .room-label h1, .room-label h2 { font-size: clamp(3rem, 6vw, 6.35rem); }
+  .room-image { width: 100%; align-self: center; }
+  .caption { align-self: start; }
+}
+
 @media (min-width: 960px) {
   .hero { grid-template-areas: "title art" "intro art"; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: 1fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 6rem); padding-block: clamp(3rem, 6vw, 6rem); }
   .hero-title { align-self: end; }
   .hero-art { align-self: center; justify-self: end; }
   .hero-copy { align-self: start; }
   .display { font-size: clamp(5.5rem, 11vw, 10.5rem); }
-  .room-intro { grid-template: "image label" 1fr "image summary" 1fr / minmax(0, 1.12fr) minmax(0, .88fr); gap: 1rem clamp(1.5rem, 4.5vw, 4.5rem); }
-  .room-label { align-self: end; }
-  .room-label h1, .room-label h2 { font-size: clamp(3rem, 6vw, 6.35rem); }
-  .room-image { width: 100%; align-self: center; }
-  .caption { align-self: start; }
   .art-grid, .legend-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
