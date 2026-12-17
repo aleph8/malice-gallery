@@ -43,3 +43,9 @@ Junto al fragmento que respalda, añade un enlace interno con la clase `citation
 ```
 
 La bibliografía aparece al final de la ficha. Si varios párrafos citan el mismo documento, reutiliza su número y su ancla.
+
+## Metadatos de búsqueda y vistas previas
+
+El layout de Astro compone el título, la descripción, la URL canónica y los metadatos de Open Graph y Twitter Cards. La tarjeta compartida se guarda en `public/social/malice-genesis.jpg` y muestra la portada en formato horizontal de 1200 × 630 px. El sitemap lista la portada, el proceso, el catálogo y las fichas. El acceso antiguo del visor y las ampliaciones indican a los buscadores que omitan esas páginas auxiliares.
+
+Para revisar las URL absolutas localmente, compila con `GALLERY_SITE=https://aleph8.github.io GALLERY_BASE=/malice-gallery npm run build`.

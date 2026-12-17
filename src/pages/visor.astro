@@ -4,7 +4,7 @@ import { artworks, artworkHref } from '../lib/gallery';
 
 const entries = await artworks();
 ---
-<Site title="Fichas de sala" description="Abre la ficha de sala de WannaCry, Stuxnet o Mirai.">
+<Site title="Fichas de sala" description="Abre la ficha de sala de WannaCry, Stuxnet o Mirai." index={false}>
   <section class="wrap viewer" aria-labelledby="fichas">
     <h1 id="fichas" class="eyebrow">Fichas de sala</h1>
     <p class="viewer-notice" data-notice role="status" hidden>Esta obra no está en la colección. Puedes elegir una de las fichas disponibles.</p>

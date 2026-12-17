@@ -5,13 +5,24 @@ import '@fontsource/source-sans-3/latin-600.css';
 import '../styles/global.css';
 import { href } from '../lib/gallery';
 
-interface Props { title?: string; description: string }
-const { title, description } = Astro.props;
-const pageTitle = title ? `${title} · MALICE` : 'MALICE · Colección Génesis';
+interface Props { title?: string; description: string; index?: boolean }
+const { title, description, index = true } = Astro.props;
+const pageTitle = title ? `${title} · MALICE` : 'MALICE · Colección Génesis de arte generativo';
 const processUrl = href('proceso/');
 const worksUrl = href('obras/');
 const path = Astro.url.pathname;
 const worksCurrent = path === worksUrl ? 'page' : path.startsWith(worksUrl) ? 'location' : undefined;
+const pageUrl = Astro.site && new URL(path, Astro.site).href;
+const cover = Astro.site && new URL(href('social/malice-genesis.jpg'), Astro.site).href;
+const coverAlt = 'Portada de MALICE, Colección Génesis, con la obra violeta de WannaCry sobre fondo negro.';
+const structuredData = pageUrl && index && JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': path === href() ? 'WebSite' : 'WebPage',
+  name: path === href() ? 'MALICE · Colección Génesis' : pageTitle,
+  url: pageUrl,
+  description,
+  inLanguage: 'es',
+}).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="es">
@@ -21,6 +32,29 @@ const worksCurrent = path === worksUrl ? 'page' : path.startsWith(worksUrl) ? 'l
     <meta name="description" content={description} />
     <meta name="theme-color" content="#090909" />
     <title>{pageTitle}</title>
+    {!index && <meta name="robots" content="noindex, follow" />}
+    {index && pageUrl && <link rel="canonical" href={pageUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MALICE" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
+    {cover && (
+      <>
+        <meta property="og:image" content={cover} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={coverAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={cover} />
+        <meta name="twitter:image:alt" content={coverAlt} />
+      </>
+    )}
+    {structuredData && <script type="application/ld+json" set:html={structuredData} is:inline />}
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>

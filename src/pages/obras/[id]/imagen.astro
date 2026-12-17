@@ -15,7 +15,7 @@ const { data } = entry;
 const { width, height } = data.image;
 const full = await getImage({ src: data.image, format: 'webp', width, quality: 92 });
 ---
-<Site title={`${data.title} · Imagen`} description={data.alt}>
+<Site title={`${data.title} · Imagen`} description={data.alt} index={false}>
   <article class="art-detail wrap">
     <a class="back-link" href={artworkHref(entry.id)}><span aria-hidden="true">←</span> Volver a la ficha</a>
     <h1>{data.title}</h1>
